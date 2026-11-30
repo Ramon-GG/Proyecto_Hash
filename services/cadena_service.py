@@ -1,3 +1,4 @@
+# Servicio de la cadena: lógica para crear, agregar y verificar bloques.
 import json
 import sqlite3
 
@@ -10,16 +11,20 @@ from utils.validaciones import validar_codigo
 from entities.resultado import Resultado
 
 
+# Convierte el código en un JSON compacto para guardarlo en 'datos'.
 def _armar_datos(codigo: str) -> str:
     return json.dumps({"codigo": codigo}, separators=(",", ":"))
 
 
+# Maneja la cadena de hashes: génesis, nuevas entradas, listado y verificación.
 class CadenaService:
     
+    # Guarda la conexión y crea el repositorio de registros.
     def __init__(self, con: sqlite3.Connection):
         self.con = con
         self.repo = RegistroRepository(con)
 
+    # Crea el bloque génesis (id 0) si la cadena está vacía.
     def inicializar(self) -> None:
         """Crea el bloque génesis si la cadena está vacía."""
         if self.repo.obtener_ultimo() is not None:
@@ -30,6 +35,7 @@ class CadenaService:
         with self.con:
             self.repo.insertar(Registro(0, ts, datos, HASH_GENESIS, h))
 
+    # Valida el código y agrega un bloque nuevo enlazado al anterior.
     def agregar_entrada(self, codigo: str) -> Registro:
         """Agrega una entrada al final de la cadena."""
         codigo = validar_codigo(codigo)
@@ -50,9 +56,11 @@ class CadenaService:
             self.con.rollback()
             raise
 
+    # Devuelve todos los bloques de la cadena.
     def listar(self) -> list[Registro]:
         return self.repo.listar_todos()
 
+    # Revisa ids, enlaces y hashes de toda la cadena para detectar alteraciones.
     def verificar(self) -> Resultado:
         """Recorre la cadena, recalcula cada hash y revisa los enlaces."""
         registros = self.repo.listar_todos()

@@ -1,3 +1,4 @@
+# Controlador web: define las rutas (páginas) de la aplicación.
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from database.connection import conectar
@@ -6,6 +7,7 @@ from services.cadena_service import CadenaService
 bp = Blueprint("web", __name__)
 
 
+# Muestra la página de registro con las últimas 10 entradas.
 @bp.get("/")
 def registro():
     con = conectar()
@@ -18,6 +20,7 @@ def registro():
     return render_template("registro.html", recientes=recientes)
 
 
+# Recibe el código del formulario, lo agrega a la cadena y regresa a la página principal.
 @bp.post("/registrar")
 def registrar():
     codigo = request.form.get("codigo", "")
@@ -31,6 +34,7 @@ def registrar():
         con.close()
     return redirect(url_for("web.registro"))
 
+# Muestra la cadena completa y, si se pide, el resultado de verificar su integridad.
 @bp.get("/cadena")
 def cadena():
     con = conectar()

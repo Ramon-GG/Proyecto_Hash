@@ -15,6 +15,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
+      // Configura Tailwind: modo oscuro por clase, fuentes y colores de la CUT.
       tailwind.config = {
         darkMode: "class",
         theme: {
@@ -37,6 +38,7 @@
     </script>
     <!-- Inicializar tema antes de renderizar para evitar parpadeo -->
     <script>
+      // Aplica el tema oscuro guardado antes de mostrar la página.
       if (localStorage.getItem("theme") === "dark") {
         document.documentElement.classList.add("dark");
       } else {
@@ -115,8 +117,10 @@
     </div>
 
     <script>
+      // Dibuja los íconos de Lucide en la página.
       lucide.createIcons();
 
+      // Copia un hash al portapapeles y muestra un aviso temporal.
       function copiarHash(boton, textoHash) {
         navigator.clipboard.writeText(textoHash).then(function () {
           const toast = document.getElementById("toast-copiado");

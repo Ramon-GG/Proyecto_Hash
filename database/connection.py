@@ -1,3 +1,4 @@
+# Conexión a SQLite y creación de la tabla 'registros'.
 import sqlite3
 from config import DB_PATH
 
@@ -12,9 +13,11 @@ CREATE TABLE IF NOT EXISTS registros (
 );
 """
 
+# Abre y devuelve una conexión a la base de datos SQLite.
 def conectar():
     return sqlite3.connect(DB_PATH)
 
+# Crea la tabla 'registros' si todavía no existe.
 def crear_base():
     with conectar() as con:
         con.execute(ESQUEMA)

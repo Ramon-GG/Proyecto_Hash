@@ -1,3 +1,4 @@
+# Script de prueba: altera el registro 2 y recalcula su hash para simular un ataque a la cadena.
 from database.connection import conectar
 from services.hash_service import calcular_hash
 

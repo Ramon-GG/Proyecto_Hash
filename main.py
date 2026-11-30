@@ -1,3 +1,4 @@
+# Versión antigua de consola (desactivada): menú para registrar, listar y verificar la cadena.
 """from database.connection import conectar, crear_base
 from services.cadena_service import CadenaService
 

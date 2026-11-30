@@ -1,3 +1,4 @@
+# Punto de entrada web: crea la app Flask, registra rutas y prepara la base de datos.
 import json
 
 from flask import Flask, app, request
@@ -9,6 +10,7 @@ from utils.fechas import a_local
 from controller.controller import bp
 
 
+# Crea y configura la aplicación Flask (plantillas, filtros, rutas y base de datos).
 def crear_app() -> Flask:
     app = Flask(__name__, template_folder="web/templates", static_folder="web/static")
     app.secret_key = SECRET_KEY
@@ -34,6 +36,7 @@ def crear_app() -> Flask:
         con.close()
     return app
 
+# Crea la tabla si no existe y el bloque génesis si la cadena está vacía.
 def preparar_base() -> None:
     """Garantiza que existan la tabla y el bloque génesis."""
     crear_base()
@@ -44,6 +47,7 @@ def preparar_base() -> None:
     finally:
         con.close()
 
+# Filtro de plantilla: saca el código del JSON guardado en 'datos'.
 def _codigo(datos: str) -> str:
     """Extrae el código del JSON de 'datos'; si fue alterado, muestra el texto tal cual."""
     try:

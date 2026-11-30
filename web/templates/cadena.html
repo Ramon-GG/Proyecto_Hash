@@ -202,10 +202,12 @@ contenido %}
 </div>
 
 <script>
+  // Al cargar la página: activa el resaltado de hashes enlazados y la paginación.
   document.addEventListener("DOMContentLoaded", () => {
     const botonesPrev = document.querySelectorAll(".btn-prev-hash");
     const botonesCurr = document.querySelectorAll(".btn-curr-hash");
 
+    // Al pasar el mouse por un prev_hash, resalta el bloque cuyo hash coincide.
     botonesPrev.forEach((btnPrev) => {
       const hashBuscado = btnPrev.getAttribute("data-prev-hash");
       btnPrev.addEventListener("mouseenter", () => {
@@ -235,6 +237,7 @@ contenido %}
     const filasPorPagina = 10;
     let paginaActual = 1;
 
+    // Muestra solo las filas de la página actual y dibuja los botones de paginación.
     function renderizarTabla() {
       const total = filasOriginales.length;
       const totalPaginas = Math.max(1, Math.ceil(total / filasPorPagina));
@@ -271,6 +274,7 @@ contenido %}
       }
     }
 
+    // Botón 'anterior': retrocede una página.
     btnPrevPage.addEventListener("click", () => {
       if (paginaActual > 1) {
         paginaActual--;
@@ -278,6 +282,7 @@ contenido %}
       }
     });
 
+    // Botón 'siguiente': avanza una página.
     btnNextPage.addEventListener("click", () => {
       const totalPaginas = Math.max(
         1,

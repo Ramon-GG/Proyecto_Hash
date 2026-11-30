@@ -1,3 +1,4 @@
+# Configuración general: rutas, valores del bloque génesis y clave secreta de Flask.
 from pathlib import Path
 
 # Carpeta principal del proyecto (donde está este archivo)

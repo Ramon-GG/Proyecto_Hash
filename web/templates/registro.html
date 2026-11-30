@@ -179,6 +179,7 @@ contenido %}
   const contador = document.getElementById("contador-digitos");
 
   if (inputCodigo) {
+    // Al escribir: deja solo números, cuenta dígitos y muestra si es alumno o maestro.
     inputCodigo.addEventListener("input", function () {
       this.value = this.value.replace(/[^0-9]/g, "");
       const len = this.value.length;
